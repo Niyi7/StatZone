@@ -1,0 +1,63 @@
+Football Stats Web App
+
+Project Type: Web Application
+Tech Stack: React, Tailwind CSS, Recharts (for charts), ShadCN/UI, Lucide Icons
+Goal: Build a sleek, data-driven Football Statistics Dashboard that looks modern, responsive, and engaging.
+
+🧠 App Concept
+
+Design a Football Stats Dashboard Web App where users can view live matches, top players, league standings, and AI insights about teams and players.
+
+It should combine a sports analytics feel with a social, interactive vibe — think SofaScore × Transfermarkt × ChatGPT.
+
+🎨 UI Design Requirements
+
+Use a dark modern theme with football-green accents. Rounded cards, subtle shadows, and clean typography (e.g., Inter, Poppins).
+
+The Dashboard Page should include:
+
+Header Navbar: App logo (“StatZone”), search bar, notifications, and user avatar.
+
+Hero Section: Quick summary of ongoing leagues (Premier League, La Liga, etc.) and live scores.
+
+Top Players Card Grid: Player photo, name, club, goals, assists, rating, and small sparkline chart.
+
+Live Matches Section: Team names, logos, current scores, minute, and match status (Live / HT / FT).
+
+League Table: 10 rows (team, played, won, drawn, lost, points, form icons).
+
+Performance Chart: Recharts line or radar chart showing team xG trend or player performance.
+
+AI Insights Panel: Chat-like card summarizing patterns (e.g., “Chelsea’s xG trend suggests underperformance by 18%”).
+
+Footer: Minimal links — “About”, “Contact”, “API Docs”.
+
+Include smooth transitions with Framer Motion.
+
+⚙️ Functionality
+
+Use React state to simulate live updates (dummy data refresh every 5 seconds).
+
+Charts built with Recharts (LineChart, RadarChart).
+
+Responsive design (mobile-first).
+
+Use Tailwind for all styling and layout.
+
+Use ShadCN components (Card, Button, Tabs, Table).
+
+Include modular code: components/, pages/, data/, and hooks/ folders.
+
+🧩 Stretch Goals
+
+Add filters by league or player nationality.
+
+Add a “Compare Players” modal (two-player stat comparison).
+
+Include light/dark mode toggle.
+
+Include a placeholder API endpoint setup (/api/matches, /api/players).
+
+💬 Tone
+
+Make it feel professional but passionate — something that football analysts, fans, and data nerds would love using.
