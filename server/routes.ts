@@ -18,18 +18,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/matches", async (req, res) => {
     try {
-      const { date, competition } = req.query;
-      let matches;
-      
-      if (competition && typeof competition === 'string') {
-        matches = await getMatchesByCompetition(competition);
-      } else {
-        matches = await getMatches(date as string);
-      }
-      
+      const { date } = req.query;
+      const matches = await getMatches(date as string);
       res.json(matches);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch matches" });
+    }
+  });
+
+  app.get("/api/matches/competition/:code", async (req, res) => {
+    try {
+      const matches = await getMatchesByCompetition(req.params.code);
+      res.json(matches);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch competition matches" });
     }
   });
 

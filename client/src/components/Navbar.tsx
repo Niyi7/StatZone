@@ -48,12 +48,12 @@ export default function Navbar() {
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/">
-            <a className="flex items-center gap-2 cursor-pointer">
+            <div className="flex items-center gap-2 cursor-pointer">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
                 <div className="h-5 w-5 rounded-full border-2 border-primary-foreground" />
               </div>
               <span className="font-display text-xl font-semibold">StatZone</span>
-            </a>
+            </div>
           </Link>
 
           <div className="hidden md:flex flex-1 max-w-md mx-8">
@@ -119,14 +119,16 @@ export default function Navbar() {
             </Popover>
 
             <Link href="/account">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="rounded-full"
-                data-testid="button-profile"
-              >
-                <User className="h-5 w-5" />
-              </Button>
+              <div>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="rounded-full"
+                  data-testid="button-profile"
+                >
+                  <User className="h-5 w-5" />
+                </Button>
+              </div>
             </Link>
           </div>
         </div>

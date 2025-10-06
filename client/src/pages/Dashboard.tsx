@@ -14,7 +14,9 @@ export default function Dashboard() {
   const [selectedLeague, setSelectedLeague] = useState("PL");
 
   const { data: matches = [] } = useQuery<Match[]>({
-    queryKey: ["/api/matches", { competition: selectedLeague === "ALL" ? undefined : selectedLeague }],
+    queryKey: selectedLeague === "ALL" 
+      ? ["/api/matches"] 
+      : [`/api/matches/competition/${selectedLeague}`],
   });
 
   const { data: topScorers = [] } = useQuery<any[]>({
