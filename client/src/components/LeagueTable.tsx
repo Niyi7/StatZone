@@ -1,37 +1,39 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
+import type { Standing } from "@shared/schema";
 
-interface TeamData {
-  position: number;
-  name: string;
-  logo: string;
-  played: number;
-  won: number;
-  drawn: number;
-  lost: number;
-  points: number;
-  form: ("W" | "D" | "L")[];
+interface LeagueTableProps {
+  competitionCode: string;
 }
 
-const mockTeams: TeamData[] = [
-  { position: 1, name: "Arsenal", logo: "", played: 28, won: 20, drawn: 5, lost: 3, points: 65, form: ["W", "W", "W", "D", "W"] },
-  { position: 2, name: "Man City", logo: "", played: 28, won: 19, drawn: 5, lost: 4, points: 62, form: ["W", "W", "L", "W", "W"] },
-  { position: 3, name: "Liverpool", logo: "", played: 28, won: 18, drawn: 6, lost: 4, points: 60, form: ["D", "W", "W", "W", "D"] },
-  { position: 4, name: "Aston Villa", logo: "", played: 28, won: 17, drawn: 5, lost: 6, points: 56, form: ["W", "L", "W", "W", "W"] },
-  { position: 5, name: "Tottenham", logo: "", played: 28, won: 16, drawn: 4, lost: 8, points: 52, form: ["L", "W", "D", "W", "L"] },
-  { position: 6, name: "Newcastle", logo: "", played: 28, won: 14, drawn: 8, lost: 6, points: 50, form: ["D", "D", "W", "W", "D"] },
-  { position: 7, name: "Man United", logo: "", played: 28, won: 14, drawn: 4, lost: 10, points: 46, form: ["W", "L", "L", "W", "D"] },
-  { position: 8, name: "West Ham", logo: "", played: 28, won: 12, drawn: 7, lost: 9, points: 43, form: ["D", "W", "L", "D", "W"] },
-  { position: 9, name: "Brighton", logo: "", played: 28, won: 11, drawn: 9, lost: 8, points: 42, form: ["D", "D", "W", "L", "D"] },
-  { position: 10, name: "Chelsea", logo: "", played: 28, won: 11, drawn: 7, lost: 10, points: 40, form: ["L", "W", "D", "L", "W"] },
-];
+export default function LeagueTable({ competitionCode }: LeagueTableProps) {
+  const { data: standings = [], isLoading } = useQuery<Standing[]>({
+    queryKey: ["/api/standings", competitionCode],
+    enabled: !!competitionCode && competitionCode !== "ALL",
+  });
 
-export default function LeagueTable() {
-  const getFormBadgeVariant = (result: "W" | "D" | "L") => {
+  const getFormBadgeVariant = (result: string) => {
     if (result === "W") return "default";
     if (result === "D") return "secondary";
     return "destructive";
   };
+
+  if (isLoading) {
+    return (
+      <Card className="p-8 text-center">
+        <p className="text-muted-foreground">Loading standings...</p>
+      </Card>
+    );
+  }
+
+  if (!standings.length) {
+    return (
+      <Card className="p-8 text-center">
+        <p className="text-muted-foreground">Select a league to view standings</p>
+      </Card>
+    );
+  }
 
   return (
     <Card className="overflow-hidden">
@@ -50,48 +52,61 @@ export default function LeagueTable() {
             </tr>
           </thead>
           <tbody>
-            {mockTeams.map((team, index) => (
-              <tr
-                key={team.position}
-                className={`border-b last:border-0 hover:bg-muted/50 ${
-                  index % 2 === 0 ? "bg-muted/30" : ""
-                }`}
-                data-testid={`row-team-${index}`}
-              >
-                <td className="py-3 px-4">
-                  <span className="font-semibold tabular-nums" data-testid={`text-position-${index}`}>
-                    {team.position}
-                  </span>
-                </td>
-                <td className="py-3 px-4">
-                  <span className="font-medium" data-testid={`text-team-name-${index}`}>
-                    {team.name}
-                  </span>
-                </td>
-                <td className="py-3 px-4 text-center tabular-nums">{team.played}</td>
-                <td className="py-3 px-4 text-center tabular-nums">{team.won}</td>
-                <td className="py-3 px-4 text-center tabular-nums">{team.drawn}</td>
-                <td className="py-3 px-4 text-center tabular-nums">{team.lost}</td>
-                <td className="py-3 px-4 text-center">
-                  <span className="font-semibold tabular-nums" data-testid={`text-points-${index}`}>
-                    {team.points}
-                  </span>
-                </td>
-                <td className="py-3 px-4">
-                  <div className="flex gap-1 justify-end">
-                    {team.form.map((result, i) => (
-                      <Badge
-                        key={i}
-                        variant={getFormBadgeVariant(result)}
-                        className="h-6 w-6 rounded-full p-0 flex items-center justify-center text-xs"
-                      >
-                        {result}
-                      </Badge>
-                    ))}
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {standings.map((standing, index) => {
+              const formArray = standing.form ? standing.form.split(',').slice(-5) : [];
+              
+              return (
+                <tr
+                  key={standing.team.id}
+                  className={`border-b last:border-0 hover:bg-muted/50 ${
+                    index % 2 === 0 ? "bg-muted/30" : ""
+                  }`}
+                  data-testid={`row-team-${index}`}
+                >
+                  <td className="py-3 px-4">
+                    <span className="font-semibold tabular-nums" data-testid={`text-position-${index}`}>
+                      {standing.position}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex items-center gap-2">
+                      {standing.team.crest && (
+                        <img
+                          src={standing.team.crest}
+                          alt={standing.team.name}
+                          className="h-6 w-6 object-contain"
+                        />
+                      )}
+                      <span className="font-medium" data-testid={`text-team-name-${index}`}>
+                        {standing.team.name}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="py-3 px-4 text-center tabular-nums">{standing.playedGames}</td>
+                  <td className="py-3 px-4 text-center tabular-nums">{standing.won}</td>
+                  <td className="py-3 px-4 text-center tabular-nums">{standing.draw}</td>
+                  <td className="py-3 px-4 text-center tabular-nums">{standing.lost}</td>
+                  <td className="py-3 px-4 text-center">
+                    <span className="font-semibold tabular-nums" data-testid={`text-points-${index}`}>
+                      {standing.points}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex gap-1 justify-end">
+                      {formArray.map((result, i) => (
+                        <Badge
+                          key={i}
+                          variant={getFormBadgeVariant(result)}
+                          className="h-6 w-6 rounded-full p-0 flex items-center justify-center text-xs"
+                        >
+                          {result}
+                        </Badge>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
